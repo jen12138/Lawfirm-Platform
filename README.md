@@ -1,17 +1,18 @@
-# Legal Practice Management System — Backend (Phase 1)
+# Legal Practice Management System — Full Stack Demo
 
 ASP.NET Core Web API for the law-firm practice management system described in the BRD
 (Vol 1), Architecture (Vol 2), and Functional Spec (Vol 3). Built as a **modular monolith**
+with a lightweight static frontend served by the API project.
 
-> **Status:** This repo is an *initial code base + one reference feature*. The **Client
-> module** is implemented end-to-end (API → Application → Domain → Infrastructure → tests)
-> to show the pattern every other module should follow. Other modules (Intake, Matter,
-> Tasks, Deadlines, Documents…) are intentionally **not** built yet.
+> **Status:** This repo now includes a runnable demo UI plus backend modules for Clients,
+> Matters, Tasks, Deadlines, and Documents. Authentication, billing, real file upload, and
+> production deployment are still future work.
 
 ## Tech stack
 
 | Concern         | Choice                                             |
 |-----------------|----------------------------------------------------|
+| Frontend        | Static HTML/CSS/JavaScript served from `wwwroot`   |
 | Backend         | ASP.NET Core Web API (.NET 9)                      |
 | Data            | EF Core + **Azure SQL** (SQL Server provider)      |
 | Auth            | ASP.NET Identity                                   |
@@ -55,8 +56,11 @@ cd src/LawFirm.Api
 dotnet run
 ```
 
-Then open **Swagger** at the URL printed in the console (e.g. `http://localhost:5083/swagger`).
-Three demo clients are seeded automatically and you can call every endpoint directly.
+Then open the demo UI at the URL printed in the console (e.g. `http://localhost:5083/`).
+Swagger is also available at `http://localhost:5083/swagger`.
+
+Demo clients, matters, tasks, deadlines, and documents are seeded automatically and you can
+call every endpoint directly.
 
 > Because there is no authenticated user yet, the `CreatedBy`/`UpdatedBy` audit fields are
 > stamped as `system`.
@@ -72,10 +76,13 @@ Three demo clients are seeded automatically and you can call every endpoint dire
    ```
 3. `dotnet run`.
 
-## Where to go next
+## Implemented demo modules
 
-Follow the delivery order in Volume 3 §17. The next feature (Intake or Reference Data) should
-copy the Client module's shape: a `Features/<Name>` folder in Application with DTOs +
-`I<Name>Service`/`<Name>Service` (validating input in the service), an entity + EF
-configuration in Infrastructure, a migration, and a thin controller in the Api.
+| Module    | Current demo functions |
+|-----------|------------------------|
+| Clients   | Create, list, search/filter, view details, update, archive/restore, contacts |
+| Matters   | Create, list/search/filter, view details, update, close |
+| Tasks     | Create, list/filter, view details, update, complete |
+| Deadlines | Create, list/filter, view details, update, mark met |
+| Documents | Create, list/search/filter, view details, update, archive |
 ```

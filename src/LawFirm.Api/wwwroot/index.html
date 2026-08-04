@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Woodland Legal Practice</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">WL</div>
+        <div>
+          <strong>Woodland Legal</strong>
+          <span>Practice Management</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" type="button" data-module="clients">Clients</button>
+        <button class="nav-item" type="button" data-module="matters">Matters</button>
+        <button class="nav-item" type="button" data-module="tasks">Tasks</button>
+        <button class="nav-item" type="button" data-module="deadlines">Deadlines</button>
+        <button class="nav-item" type="button" data-module="documents">Documents</button>
+      </nav>
+
+      <div class="sidebar-note">
+        <strong>Practice system</strong>
+        <span>Clients, matters, tasks, deadlines, and documents are available in this demo.</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p id="moduleEyebrow" class="eyebrow">Practice workspace</p>
+          <h1 id="moduleTitle">Clients</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="ghost-link" href="/swagger" target="_blank" rel="noreferrer">API Docs</a>
+          <button id="refreshBtn" class="icon-button" type="button" title="Refresh">R</button>
+          <button id="newClientBtn" class="primary-button" type="button">+ New Client</button>
+        </div>
+      </header>
+
+      <section class="metrics" aria-label="Module metrics">
+        <div class="metric">
+          <span id="metricOneLabel">Total</span>
+          <strong id="metricTotal">0</strong>
+        </div>
+        <div class="metric">
+          <span id="metricTwoLabel">Open</span>
+          <strong id="metricOrganizations">0</strong>
+        </div>
+        <div class="metric">
+          <span id="metricThreeLabel">Attention</span>
+          <strong id="metricIndividuals">0</strong>
+        </div>
+        <div class="metric">
+          <span id="metricFourLabel">Closed</span>
+          <strong id="metricArchived">0</strong>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Client filters">
+        <label class="search">
+          <span>Search</span>
+          <input id="keywordInput" type="search" placeholder="Name, email, phone, code">
+        </label>
+        <label>
+          <span id="typeFilterLabel">Type</span>
+          <select id="typeFilter">
+            <option value="">All types</option>
+          </select>
+        </label>
+        <label>
+          <span>Status</span>
+          <select id="statusFilter">
+            <option value="">All statuses</option>
+          </select>
+        </label>
+        <label class="toggle">
+          <input id="includeArchived" type="checkbox">
+          <span id="toggleLabel">Include archived</span>
+        </label>
+      </section>
+
+      <section class="workspace">
+        <div class="list-panel">
+          <div class="panel-head">
+            <h2 id="listTitle">Register</h2>
+            <span id="resultCount">0 records</span>
+          </div>
+          <div id="clientList" class="client-list" aria-live="polite"></div>
+        </div>
+
+        <div class="detail-panel">
+          <div id="emptyState" class="empty-state">
+            <strong id="emptyTitle">Select a record</strong>
+            <span id="emptyText">Choose a record from the list to view details, edit information, or change status.</span>
+          </div>
+
+          <div id="detailView" class="detail-view hidden">
+            <div class="detail-header">
+              <div>
+                <p id="detailCode" class="eyebrow"></p>
+                <h2 id="detailName"></h2>
+              </div>
+              <div id="detailActions" class="detail-actions"></div>
+            </div>
+
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-tab="overview" type="button">Overview</button>
+              <button class="tab" data-tab="contacts" type="button">Contacts</button>
+              <button class="tab" data-tab="edit" type="button">Edit</button>
+            </div>
+
+            <section id="overviewTab" class="tab-panel"></section>
+            <section id="contactsTab" class="tab-panel hidden"></section>
+            <section id="editTab" class="tab-panel hidden"></section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="clientDialog">
+    <form id="clientForm" method="dialog" class="form">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Client record</p>
+          <h2 id="formTitle">New Client</h2>
+        </div>
+        <button class="icon-button" value="cancel" type="button" data-close-dialog title="Close">X</button>
+      </div>
+      <div id="clientFormFields"></div>
+      <div class="form-actions">
+        <button class="secondary-button" type="button" data-close-dialog>Cancel</button>
+        <button class="primary-button" type="submit">Save Client</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="contactDialog">
+    <form id="contactForm" method="dialog" class="form">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Related contact</p>
+          <h2>Add Contact</h2>
+        </div>
+        <button class="icon-button" value="cancel" type="button" data-close-dialog title="Close">X</button>
+      </div>
+      <div class="form-grid">
+        <label>Name<input name="name" required></label>
+        <label>Relationship<input name="relationshipType" required placeholder="Director, spouse, accountant"></label>
+        <label>Email<input name="email" type="email"></label>
+        <label>Phone<input name="phone"></label>
+        <label>Company<input name="company"></label>
+        <label class="full">Notes<textarea name="notes" rows="3"></textarea></label>
+      </div>
+      <div class="form-actions">
+        <button class="secondary-button" type="button" data-close-dialog>Cancel</button>
+        <button class="primary-button" type="submit">Add Contact</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

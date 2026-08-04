@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using LawFirm.Application.Features.Clients;
+using LawFirm.Application.Features.Practice;
 using LawFirm.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
@@ -7,6 +8,7 @@ using Microsoft.OpenApi.Models;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddScoped<IClientService, ClientService>();
+builder.Services.AddScoped<IPracticeService, PracticeService>();
 
 var dbProvider = builder.Configuration["Database:Provider"] ?? "SqlServer";
 builder.Services.AddDbContext<LawFirmDbContext>(options =>
@@ -66,6 +68,8 @@ else
     app.UseHttpsRedirection();
 }
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseCors(SpaCorsPolicy);
 app.MapControllers();
 
